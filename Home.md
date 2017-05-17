@@ -9,3 +9,26 @@
 8.3 1급 계층 함수
 - 함수를 일반적인 다른 값과 마찬가지로 자유롭게 반환, 할당, 전달이 가능해서 제약 없는 값을 일컫는 말로 1급 계층 함수라고 함
 -
+
+
+# __11장. 스칼라의 계층구조__
+
+* 스칼라의 모든 클래스는 공통의 슈퍼클래스 Any를 상속하며 Any에 정의한 Null과 Nothing은 모든 다른 클래스의 서브 클래스이다.
+
+## 11.1 스칼라의 클래스 계층구조
+* 모든 객체에서 사용 가능하며 ==, !=는 오버라이드 할 수 없다.
+<pre><code>
+    final def == (that: Any): Boolean
+    final def !=(that: Any): Boolean
+    def equals(that: Any): Boolean
+    def ##: Int
+    def hashCode: Int
+    def toString: String
+</code></pre>
+
+* AnyVal 
+  * 값 클래스의 부모 클래스. Byte, Short, Char, Int, Long, Float, Double, Boolean, Unit 값 클래스들은 new를 사용해 인스턴스화 할 수 없다. 
+  * 값 클래스는 서로 상속 관계가 없어서 암시적 변환을 제공한다. (예. min, max등 RichInt에 있는 메소드를 Int값에 호출하면 암시적 변환 적용)
+
+* AnyRef
+  * 참조 클래스의 부모 클래스. 스칼라 객체는 ScalaObject라는 스칼라 객체 표시를 위한 트레이트를 상속한다.
