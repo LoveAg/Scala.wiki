@@ -39,5 +39,102 @@
 * Null 클래스 : null 참조의 타입으로 모든 참조 타입의 서브클래스이며 값 타입과는 호환성이 없다.
 * Nothing 타입 : 모든 타입의 서브타입으로 값이 존재하지 않는다.(예 error 메소드의 반환 타입)
 
-
+<br/><br/>
 # __12장. 트레이트__
+* 코드 재사용의 근간을 이루는 단위로 캡슐화하면 트레이트를 조합한 클래스에서 메소드나 필드를 재사용할 수 있고, 하나의 부모 클래스만 갖는 상속과는 달리 몇 개라도 조합해서 믹스인 할 수 있다.
+
+## 12.1 트레이트의 동작 원리
+* 트레이트 정의는 trait 키워드를 사용한다는 점을 제외하면 클래스 정의와 같다.
+<pre><code>
+class Animal
+trait HasLegs 
+
+trait Philosophical {
+    def philosophize() {
+        println("I consume memory, therefor I am!")
+    }
+}
+
+// extends나 with 키워드를 사용해 '믹스인'을 한다.
+class Frog extends Philosophical {
+    override def toString = "green"
+}
+
+// with를 이용한 믹스인
+class Frog extends Animal with Philosophical {
+    override def toString = "green"
+}
+
+// 여러 트레이트의 믹스인
+class Frog extends Animal with Philosophical With HasLegs {
+    override def toString = "green"
+}
+
+object HelloWorld {
+    def main(args: Array[String]) {
+       val frog = new Frog
+       frog.philosophize()
+       
+       val phil: Philosophical = frog    // phil 변수를 Philosophical 트레이트를 믹스인한 어떤 객체로도 초기화 할 수 있다.
+       phil.philosophize()
+    }
+}
+
+<b>[결과]
+I consume memory, therefor I am!
+I consume memory, therefor I am!</b>
+
+class Frog2 extends Animal with Philosophical with HasLegs {
+    override def toString = "Pink"
+    override def philosophize() {
+        println("It ain't easy being " + toString + "!")
+    }
+}
+
+object HelloWorld {
+    def main(args: Array[String]) {
+       val phrog: Philosophical = new Frog2
+       phrog.philosophize()
+    }
+}
+
+<b>[결과]
+It ain't easy being Pink!</b>
+</code></pre>
+
+* 트레이트와 클래스의 차이
+  * **파라미터를 가질 수 없다.** 생성자에 전달할 파라미터를 트레이트 정의에 넣을 수 없다.
+  * super호출을 동적으로 바인딩한다. 호출한 메소드 구현은 트레이트를 클래스 구현에 믹스인 할 때 마다 새로 정해진다. 그래서 **stackable modification을 가능**하게 만든다.
+
+## 12.2 간결한 인터페이스와 풍부한 인터페이스
+* 간결한 인터페이스를 풍부한 인터페이스로 만들 때 사용할 수 있다.
+
+## 12.4 Ordered 트레이트
+* 하나의 비교 연산자만 작성하면 모든 비교 연산자 구현을 대신할 수 있다.
+  * Ordered 트레이트를 믹스인한다. <u>(Ordered는 타입 파라미터를 명시해야 한다.)</u>
+  * 두 객체를 비교하는 compare 메소드를 정의한다.
+<pre><code>
+class Rational(n: Int, d: Int) extends Ordered[Rational] {
+  private val g = gcd(n.abs, d.abs)
+  val numer = n / g
+  val denom = d / g
+  def this(n: Int) = this(n, 1)
+  
+  private def gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a%b)
+  
+  def compare(that: Rational) = (this.numer * that.denom) - (that.numer * this.denom)
+}
+
+val half = new Rational(1, 2)
+val third = new Rational(1, 3)
+println("half <  third : ", half < third)
+println("half >  third : ", half > third)
+
+<b>[결과]
+(half <  third : ,false)
+(half >  third : ,true) </b>
+</code></pre>
+
+## 12.5 트레이트를 이용해 변경 쌓아올리기
+## 12.6 왜 다중 상속은 안 되는가?
+* 
