@@ -136,5 +136,45 @@ println("half >  third : ", half > third)
 </code></pre>
 
 ## 12.5 트레이트를 이용해 변경 쌓아올리기
+<pre><code>
+abstract class IntQueue {
+  def get() : Int
+  def put(x: Int)
+}
+
+import scala.collection.mutable.ArrayBuffer
+class BasicIntQueue extends IntQueue {
+    private val buf = new ArrayBuffer[Int]
+    def get() = buf.remove(0)     
+    def put(x: Int) { 
+      println("BasicIntQueue Put") 
+      buf += x }
+}
+
+trait Doubling extends IntQueue {
+    abstract override def put(x: Int) { 
+      println("Doubling Put")
+      super.put( 2 * x) }
+}
+
+class MyQueue extends BasicIntQueue with Doubling
+
+val queue = new MyQueue
+queue.put(10)
+println("get : " + queue.get())
+       
+val queue2 = new BasicIntQueue with Doubling
+queue2.put(10)
+println("get : " + queue2.get())
+
+<b>[결과]
+Doubling Put
+BasicIntQueue Put
+get : 20
+Doubling Put
+BasicIntQueue Put
+get : 20
+</b>
+</code></pre>
 ## 12.6 왜 다중 상속은 안 되는가?
-* 
+* 트레이트를 사용할 때는 특정 클래스에 믹스인한 클래스와 트레이트를 선형화해서 어떤 메소드를 호출할지 결정한다.
