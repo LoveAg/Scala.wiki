@@ -178,3 +178,54 @@ get : 20
 </code></pre>
 ## 12.6 왜 다중 상속은 안 되는가?
 * 트레이트를 사용할 때는 특정 클래스에 믹스인한 클래스와 트레이트를 선형화해서 어떤 메소드를 호출할지 결정한다.
+
+<br/><br/>
+# __13장. 패키지와 임포트__
+## 13.1 패키지 안에 코드 작성하기
+<pre><code>
+// Navigator 계층은 세가지 방식 모두 동일함 bobsrockets.navigation 패키지 안쪽
+package bobsrockets.navigation
+class Navigator
+
+package bobsrockets.navigation {
+    class Navigator
+}
+
+package bobsrockets {
+    package navigation {
+        class Navigator
+        package tests {
+            class NavigatorSuite  // bobsrockets.navigation.tests 패키지 안쪽
+        }
+    }
+}
+</code></pre>
+
+## 13.2 관련 코드에 간결하게 접근하기
+* 어떤 클래스가 속한 패키지 안에서는 아무 접두사가 없어도 해당 클래스에 접근 가능
+* 패키지를 포함하는 부모 패키지는 그 자식 패키지에 어떤 접두어를 붙이지 않고 접근 가능
+* 중괄호 패키징 문법을 사용하면 그 패키징 스코프 밖에서 접근 가능한 모든 이름을 그 패키징 안에서도 쓸 수 있다.
+* _root_ 패키지 : 사용자가 작성한 모든 패키지 외부에 존재, 모든 최상위 패키지를 _root_패키지의 멤버로 취급
+
+## 13.3 임포트
+import 절을 통해 패키지와 그 멤버를 불러올 수 있다.
+<pre><code>
+<b>자바와 유사한 방식</b>
+* 자바의 싱글 타입 임포트           
+    import bobsdelights.Fruit
+* 주문식 임포트, 자바 별표와 동일   
+    import bobsdelifhts._
+* 정적 클래스 필드를 불러오는 자바 임포트에 해당
+    import bobsdelights.Friuits._
+
+<b>자바와 다른 특징</b>
+* 어느 곳에서나 나타날 수 있다. 
+* 패키지 뿐만 아니라 (싱글톤 또는 일반)객체도 참조할 수 있다.
+* 임포트 셀렉터를 사용하여 불러온 멤버 이름 중 일부를 숨기거나 다른 이름을 지정할 수 있다.
+  * 
+
+import Fruits.{Apple => McIntosh, Orange}   // Apple을 McIntosh로 지정하고, Orange를 불러옴
+import Fruits.{Pear => _, _}                // Pear를 숨기고, 다른 모든 멤버를 불러옴
+</code></pre>
+
+
