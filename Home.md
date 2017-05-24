@@ -123,6 +123,7 @@ println("half >  third : ", half > third)
 </code></pre>
 
 ## 12.5 트레이트를 이용해 변경 쌓아올리기
+
 <pre><code>
 abstract class IntQueue {
   def get() : Int
@@ -162,7 +163,28 @@ Doubling Put
 BasicIntQueue Put
 get : 20
 </b>
+
+trait Incrementing extends IntQueue {
+    abstract override def put(x: Int) { super.put(x+1) }
+}
+
+trait Filtering extends IntQueue {
+    abstract override def put(x: Int) {if ( x >= 0) super.put(x)}
+}
+
+val queue3 = (new BasicIntQueue with Incrementing with Filtering)
+queue3.put(-1)
+queue3.put(0)
+queue3.put(1)
+println("get : " + queue3.get())
+println("get : " + queue3.get())
+
+<b>[결과]
+get : 1
+get : 2
+</b>
 </code></pre>
+* 가장 오른쪽에 있는 트레이트의 효과를 먼저 적용
 ## 12.6 왜 다중 상속은 안 되는가?
 * 트레이트를 사용할 때는 특정 클래스에 믹스인한 클래스와 트레이트를 선형화해서 어떤 메소드를 호출할지 결정한다.
 
